@@ -50,7 +50,7 @@ class VarietyPopulator(BasePopulator):
                 index = int(index)
             else:
                 raise ValueError("Index must be an int")
-            i = index % self.get_num_variations(key)
+            i = index / self.get_num_variations(key)
             return choices[i]
 
     def get_num_variations(self, key):
