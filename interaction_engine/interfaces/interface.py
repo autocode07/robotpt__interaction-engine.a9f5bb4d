@@ -30,14 +30,6 @@ class Interface:
         if type(message) is not Message:
             raise ValueError("Must input message class")
 
-        try:
-            self._output_fn(message)
-            result_str = self._input_fn(message)
-        except TimeoutError as e:
-            raise TimeoutError("Output or input functions timed out") from e
-        except Exception as e:
-            raise Exception("Error with output and input functions") from e
-
         # Rerun if user put in bad entry
         try:
             result = message.result_type(result_str)
