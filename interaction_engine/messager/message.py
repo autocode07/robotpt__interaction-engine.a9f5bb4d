@@ -6,10 +6,10 @@ from interaction_engine.messager.base_messenger import BaseMessenger
 class Message(BaseMessenger):
 
     class Type:
-        MULTIPLE_CHOICE = "multiple choice"
-        DIRECT_INPUT = "text entry"
-        TIME_ENTRY = "time entry"
-        SLIDER = "slider"
+        MULTIPLE_CHOICE = 'multiple choice'
+        DIRECT_INPUT = 'text entry'
+        TIME_ENTRY = 'time entry'
+        SLIDER = 'slider'
 
     def __init__(
             self,
@@ -90,21 +90,6 @@ class Message(BaseMessenger):
         text = lists.make_sure_is_iterable(text)
         return all([self._text_populator.is_valid(t) for t in text])
 
-    def _markup(self, text):
-
-        if self._text_populator is None:
-            return text
-
-        if callable(text):
-            text = text()
-
-        text = lists.make_sure_is_iterable(text)
-        result = [self._text_populator.run(t) for t in text]
-        if len(result) is 1:
-            return result[0]
-        else:
-            return result
-
     @property
     def content(self):
         return self._markup(self._content)
@@ -150,11 +135,8 @@ class Message(BaseMessenger):
 
     @property
     def message_type(self):
-        return self._message_type
-
-    @property
-    def result_type(self):
-        return self._result_convert_from_str_fn
+        """TODO: Implement this function"""
+        pass
 
     @property
     def result_db_key(self):
@@ -180,7 +162,6 @@ class Message(BaseMessenger):
     @property
     def is_confirm(self):
         return self._is_confirm
-
 
 if __name__ == "__main__":
 
