@@ -129,6 +129,7 @@ class Message(BaseMessenger):
         self._options = options
 
     @property
+    @property
     def args(self):
         args = lists.make_sure_is_iterable(self._args)
         self._last_args = [self._markup(arg) for arg in args]
