@@ -4,7 +4,7 @@ from interaction_engine.text_populator.base_populator import BasePopulator
 import datetime
 
 
-class DatabasePopulator(BasePopulator):
+class DatabasePopulator():
 
     class Tags:
         MAIN = 'db'

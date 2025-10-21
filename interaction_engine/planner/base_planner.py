@@ -38,22 +38,8 @@ class BasePlanner:
             self._insert_one(plan[i], pre_hook[i], post_hook[i])
 
     def _insert_one(self, plan, pre_hook, post_hook):
-
-        if pre_hook is not None:
-            if not callable(pre_hook):
-                raise ValueError("Pre hook should be callable")
-        else:
-            pre_hook = empty_fn
-
-        if post_hook is not None:
-            if not callable(pre_hook):
-                raise ValueError("Post hook should be callable")
-        else:
-            post_hook = empty_fn
-
-        self._plan.append(plan)
-        self._pre_hook.append(pre_hook)
-        self._post_hook.append(post_hook)
+        """TODO: Implement this function"""
+        pass
 
     def update_last_inserts_hooks(self, pre_hook=None, post_hook=None):
         _plan = self._plan.pop()

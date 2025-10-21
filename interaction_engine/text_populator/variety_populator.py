@@ -64,11 +64,8 @@ class VarietyPopulator(BasePopulator):
         return list(self._variations.keys())
 
     def values(self, key):
-        active_keys = strings.wildcard_search_in_list(key, self.keys)
-        values = []
-        for active_key in active_keys:
-            values += self._variations[active_key]
-        return values
+        """TODO: Implement this function"""
+        pass
 
     @staticmethod
     def _create_dict(

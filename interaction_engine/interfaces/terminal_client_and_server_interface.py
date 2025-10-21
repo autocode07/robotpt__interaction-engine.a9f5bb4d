@@ -51,17 +51,8 @@ def _print_enumerated_list(options):
 
 
 def input_multiple_choice(message):
-
-    if type(message) is not Message:
-        raise ValueError("Must input message class")
-
-    response = None
-    while response not in range(len(message.options)):
-        response_str = input(">>> ")
-        if math_tools.is_int(response_str):
-            response = int(response_str)
-
-    return message.options[response]
+    """TODO: Implement this function"""
+    pass
 
 
 def direct_input(_):

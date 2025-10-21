@@ -66,7 +66,8 @@ class Node:
 
     @property
     def message(self):
-        return self._message
+        """TODO: Implement this function"""
+        pass
 
     def get_transition(self, user_input):
         if len(self._transitions) is 1:
