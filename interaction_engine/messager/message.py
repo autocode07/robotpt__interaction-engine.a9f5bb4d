@@ -6,10 +6,46 @@ from interaction_engine.messager.base_messenger import BaseMessenger
 class Message(BaseMessenger):
 
     class Type:
-        MULTIPLE_CHOICE = "multiple choice"
-        DIRECT_INPUT = "text entry"
-        TIME_ENTRY = "time entry"
-        SLIDER = "slider"
+        MULTIPLE_CHOICE = 'multiple choice'
+        DIRECT_INPUT = 'text entry'
+        TIME_ENTRY = 'time entry'
+        SLIDER = 'slider'
+
+    @property
+    def args(self):
+        args = lists.make_sure_is_iterable(self._args)
+        self._last_args = [self._markup(arg) for arg in args]
+        return self._last_args
+
+    @property
+    def result_type(self):
+        return self._result_convert_from_str_fn
+
+    @property
+    def is_confirm(self):
+        return self._is_confirm
+
+    @property
+    def last_options(self):
+        return self._last_options
+
+    @property
+    def options(self):
+        self._last_options = lists.make_sure_is_iterable(
+            self._markup(self._options)
+        )
+        return self._last_options
+
+    @property
+    def result_db_key(self):
+        return self._result_db_key
+
+    def get_message(self):
+        return self
+
+    @property
+    def content(self):
+        return self._markup(self._content)
 
     def __init__(
             self,
@@ -65,30 +101,52 @@ class Message(BaseMessenger):
         self._last_options = None
         self.reset()
 
+    def transition(self, _) -> None:
+        self._is_active = False
+
+    @property
+    def message_type(self):
+        """TODO: Implement this function"""
+        pass
+
     @property
     def is_active(self) -> bool:
         return self._is_active
+
+    @args.setter
+    def args(self, args):
+        args = lists.make_sure_is_iterable(args)
+        try:
+            for arg in args:
+                self._test_markup(arg)
+        except Exception as e:
+            raise Exception from e
+        self._args = args
+
+    @options.setter
+    def options(self, options):
+        try:
+            self._test_markup(options)
+        except Exception as e:
+            raise e
+        self._options = options
 
     def reset(self):
         self._is_active = True
         self._last_options = None
 
-    def get_message(self):
-        return self
+    @property
+    def is_append_result(self):
+        return self._is_append_result
 
-    def transition(self, _) -> None:
-        self._is_active = False
-
-    def _test_markup(self, text):
-
-        if self._text_populator is None:
-            return True
-
-        if callable(text):
-            text = text()
-
-        text = lists.make_sure_is_iterable(text)
-        return all([self._text_populator.is_valid(t) for t in text])
+    @property
+    def error_message(self):
+        return Message(
+            content=self._error_message,
+            options=self._error_options,
+            message_type=Message.Type.MULTIPLE_CHOICE,
+            text_populator=self._text_populator
+        )
 
     def _markup(self, text):
 
@@ -105,82 +163,24 @@ class Message(BaseMessenger):
         else:
             return result
 
-    @property
-    def content(self):
-        return self._markup(self._content)
+    def _test_markup(self, text):
 
-    @property
-    def options(self):
-        self._last_options = lists.make_sure_is_iterable(
-            self._markup(self._options)
-        )
-        return self._last_options
+        if self._text_populator is None:
+            return True
 
-    @property
-    def last_options(self):
-        return self._last_options
+        if callable(text):
+            text = text()
 
-    @options.setter
-    def options(self, options):
-        try:
-            self._test_markup(options)
-        except Exception as e:
-            raise e
-        self._options = options
-
-    @property
-    def args(self):
-        args = lists.make_sure_is_iterable(self._args)
-        self._last_args = [self._markup(arg) for arg in args]
-        return self._last_args
-
-    @property
-    def last_args(self):
-        return self._last_args
-
-    @args.setter
-    def args(self, args):
-        args = lists.make_sure_is_iterable(args)
-        try:
-            for arg in args:
-                self._test_markup(arg)
-        except Exception as e:
-            raise Exception from e
-        self._args = args
-
-    @property
-    def message_type(self):
-        return self._message_type
-
-    @property
-    def result_type(self):
-        return self._result_convert_from_str_fn
-
-    @property
-    def result_db_key(self):
-        return self._result_db_key
-
-    @property
-    def is_append_result(self):
-        return self._is_append_result
+        text = lists.make_sure_is_iterable(text)
+        return all([self._text_populator.is_valid(t) for t in text])
 
     @property
     def tests(self):
         return self._tests
 
     @property
-    def error_message(self):
-        return Message(
-            content=self._error_message,
-            options=self._error_options,
-            message_type=Message.Type.MULTIPLE_CHOICE,
-            text_populator=self._text_populator
-        )
-
-    @property
-    def is_confirm(self):
-        return self._is_confirm
-
+    def last_args(self):
+        return self._last_args
 
 if __name__ == "__main__":
 
