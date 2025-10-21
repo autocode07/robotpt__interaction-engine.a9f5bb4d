@@ -3,13 +3,13 @@ from interaction_engine.text_populator.populator import TextPopulator
 from interaction_engine.messager.base_messenger import BaseMessenger
 
 
-class Message(BaseMessenger):
+class Message():
 
     class Type:
-        MULTIPLE_CHOICE = "multiple choice"
-        DIRECT_INPUT = "text entry"
-        TIME_ENTRY = "time entry"
-        SLIDER = "slider"
+        MULTIPLE_CHOICE = 'multiple choice'
+        DIRECT_INPUT = 'text entry'
+        TIME_ENTRY = 'time entry'
+        SLIDER = 'slider'
 
     def __init__(
             self,
@@ -150,7 +150,8 @@ class Message(BaseMessenger):
 
     @property
     def message_type(self):
-        return self._message_type
+        """TODO: Implement this function"""
+        pass
 
     @property
     def result_type(self):
@@ -180,7 +181,6 @@ class Message(BaseMessenger):
     @property
     def is_confirm(self):
         return self._is_confirm
-
 
 if __name__ == "__main__":
 
