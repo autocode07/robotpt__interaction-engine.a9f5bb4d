@@ -44,7 +44,7 @@ class VarietyPopulator(BasePopulator):
         if index is None:
             return random.choice(choices)
         else:
-            if not is_wrap_index and index > self.get_num_variations(key):
+            if index > self.get_num_variations(key) and not is_wrap_index:
                 raise IndexError
             if math_tools.is_int(index):
                 index = int(index)
